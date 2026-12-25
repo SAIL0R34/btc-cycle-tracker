@@ -185,7 +185,10 @@ MIT — see [LICENSE](LICENSE).
 
 ## Contributing
 
-Issues and pull requests are welcome. Please keep the project's core principle in mind:
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md)
+for setup, testing, and PR expectations, and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data-flow deep dive.
+Please keep the project's core principle in mind:
 **every signal must stay auditable** — weights, baselines, and track records belong on screen.
 
 ## Acknowledgments
