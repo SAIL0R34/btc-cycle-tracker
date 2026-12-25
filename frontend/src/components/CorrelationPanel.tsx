@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { AnalysisResult, AssetCorrelation } from '../api/client';
 import ModulePlaceholder from './ModulePlaceholder';
 import HelpDot from './HelpDot';
+import { CHART_LOAD_ERROR, usePlotly } from '../lib/usePlotly';
 
 const signed = (v: number | null | undefined, digits = 2) =>
   v == null || Number.isNaN(v) ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(digits)}%`;
@@ -19,10 +20,11 @@ function corrTone(v: number | null) {
 
 function CorrelationChart({ name, c }: { name: string; c: AssetCorrelation }) {
   const el = useRef<HTMLDivElement>(null);
+  const { plotly, failed } = usePlotly();
 
   useEffect(() => {
     const node = el.current;
-    if (!node || !window.Plotly || c.observations.length === 0) return;
+    if (!node || !plotly || c.observations.length === 0) return;
 
     const obs = c.observations;
     const hasRolling = obs.some(o => o.rolling_return_correlation != null);
@@ -73,10 +75,11 @@ function CorrelationChart({ name, c }: { name: string; c: AssetCorrelation }) {
       } : {}),
     };
 
-    window.Plotly.react(node, data, layout, { responsive: true, displaylogo: false });
-    return () => { if (node) window.Plotly.purge(node); };
-  }, [c, name]);
+    plotly.react(node, data, layout, { responsive: true, displaylogo: false });
+    return () => { if (node) plotly.purge(node); };
+  }, [c, name, plotly]);
 
+  if (failed) return CHART_LOAD_ERROR;
   return <div ref={el} />;
 }
 

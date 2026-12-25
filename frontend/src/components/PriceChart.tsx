@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { AnalysisResult } from '../api/client';
 import HelpDot from './HelpDot';
 import { bollinger, donchian, ema, sma, vwap } from '../lib/indicators';
+import { CHART_LOAD_ERROR, usePlotly } from '../lib/usePlotly';
 
 const COLORS = {
   up: '#2ecc71',
@@ -70,6 +71,7 @@ function fmtTime(ts: string): string {
 
 export default function PriceChart({ result }: { result: AnalysisResult }) {
   const el = useRef<HTMLDivElement>(null);
+  const { plotly, failed: plotFailed } = usePlotly();
   const [on, setOn] = useState<Record<Overlay, boolean>>({
     legs: true, pivots: true, zones: true, events: true, volume: true,
   });
@@ -88,7 +90,7 @@ export default function PriceChart({ result }: { result: AnalysisResult }) {
 
   useEffect(() => {
     const node = el.current;
-    if (!node || !window.Plotly) return;
+    if (!node || !plotly) return;
 
     const candles = result.candles || [];
     const data: Array<Record<string, unknown>> = [
@@ -294,12 +296,12 @@ export default function PriceChart({ result }: { result: AnalysisResult }) {
       shapes,
     };
 
-    window.Plotly.react(node, data, layout, { responsive: true, displaylogo: false });
+    plotly.react(node, data, layout, { responsive: true, displaylogo: false });
 
     return () => {
-      if (node) window.Plotly.purge(node);
+      if (node) plotly.purge(node);
     };
-  }, [result, on, indicators]);
+  }, [result, on, indicators, plotly]);
 
   const fl = result.forming_leg;
   const activeIndicators = [
@@ -414,7 +416,7 @@ export default function PriceChart({ result }: { result: AnalysisResult }) {
           </div>
         </div>
       )}
-      <div ref={el} />
+      {plotFailed ? CHART_LOAD_ERROR : <div ref={el} />}
     </div>
   );
 }
