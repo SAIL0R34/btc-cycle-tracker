@@ -1,11 +1,11 @@
 """Tests for pivot detection with noise filtering and ATR support."""
 
-import pytest
 from datetime import datetime, timedelta
 
-from btc_cycle_tracker.models import OHLCV, PivotPoint, PivotType, Config
+from btc_cycle_tracker.models import OHLCV, Config, PivotPoint, PivotType
+from btc_cycle_tracker.pivots.filters import PercentChangeFilter
 from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
-from btc_cycle_tracker.pivots.filters import ATRFilter, PercentChangeFilter
+from tests.scenarios import v_reversal
 
 
 class TestZigZagDetector:
@@ -72,18 +72,11 @@ class TestZigZagDetector:
         assert isinstance(pivots, list)
 
     def test_detect_pivots_alternation(self):
-        """Test that pivots properly alternate between high and low."""
-        now = datetime.now()
-        data = [
-            OHLCV(timestamp=now, open=100, high=105, low=95, close=102, volume=100),  # 0
-            OHLCV(timestamp=now + timedelta(minutes=5), open=102, high=110, low=100, close=108, volume=150),  # 1 - high
-            OHLCV(timestamp=now + timedelta(minutes=10), open=108, high=108, low=100, close=105, volume=120),  # 2
-            OHLCV(timestamp=now + timedelta(minutes=15), open=105, high=105, low=90, close=95, volume=130),  # 3 - low
-            OHLCV(timestamp=now + timedelta(minutes=20), open=95, high=100, low=92, close=98, volume=110),  # 4
-            OHLCV(timestamp=now + timedelta(minutes=25), open=98, high=105, low=95, close=102, volume=140),  # 5 - high
-        ]
+        """Alternation over the shared V-reversal scenario fixture (adopted
+        from inline candle data — see tests/scenarios.py)."""
+        data = v_reversal(bars=120)
 
-        detector = ZigZagDetector(left_bars=1, right_bars=1, min_move_pct=1.0)
+        detector = ZigZagDetector(left_bars=2, right_bars=2, min_move_pct=1.0)
         config = Config()
 
         pivots = detector.detect_pivots(data, config)
