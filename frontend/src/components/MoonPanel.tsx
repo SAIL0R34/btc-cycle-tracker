@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { AnalysisResult } from '../api/client';
 import ModulePlaceholder from './ModulePlaceholder';
 import HelpDot from './HelpDot';
+import { CHART_LOAD_ERROR, usePlotly } from '../lib/usePlotly';
 
 const PHASE_STYLE: Record<string, { color: string; symbol: string }> = {
   new: { color: '#8791a3', symbol: 'circle' },
@@ -17,11 +18,12 @@ const PHASE_STYLE: Record<string, { color: string; symbol: string }> = {
 
 function MoonChart({ result }: { result: AnalysisResult }) {
   const el = useRef<HTMLDivElement>(null);
+  const { plotly, failed } = usePlotly();
   const moon = result.moon_phase_insight;
 
   useEffect(() => {
     const node = el.current;
-    if (!node || !window.Plotly || !moon) return;
+    if (!node || !plotly || !moon) return;
 
     const candles = result.candles || [];
     const closes = {
@@ -79,19 +81,21 @@ function MoonChart({ result }: { result: AnalysisResult }) {
       shapes,
     };
 
-    window.Plotly.react(node, data, layout, { responsive: true, displaylogo: false });
-    return () => { if (node) window.Plotly.purge(node); };
-  }, [result, moon]);
+    plotly.react(node, data, layout, { responsive: true, displaylogo: false });
+    return () => { if (node) plotly.purge(node); };
+  }, [result, moon, plotly]);
 
+  if (failed) return CHART_LOAD_ERROR;
   return <div ref={el} />;
 }
 
 function PhaseBars({ moon }: { moon: NonNullable<AnalysisResult['moon_phase_insight']> }) {
   const el = useRef<HTMLDivElement>(null);
+  const { plotly, failed } = usePlotly();
 
   useEffect(() => {
     const node = el.current;
-    if (!node || !window.Plotly) return;
+    if (!node || !plotly) return;
     const stats = moon.phase_stats;
     if (!stats.length) return;
 
@@ -120,10 +124,11 @@ function PhaseBars({ moon }: { moon: NonNullable<AnalysisResult['moon_phase_insi
       yaxis: { gridcolor: '#232b38', ticksuffix: '%', range: [0, 100] },
       legend: { orientation: 'h', y: 1.2, x: 0, font: { size: 9 } },
     };
-    window.Plotly.react(node, data, layout, { responsive: true, displaylogo: false });
-    return () => { if (node) window.Plotly.purge(node); };
-  }, [moon]);
+    plotly.react(node, data, layout, { responsive: true, displaylogo: false });
+    return () => { if (node) plotly.purge(node); };
+  }, [moon, plotly]);
 
+  if (failed) return CHART_LOAD_ERROR;
   return <div ref={el} />;
 }
 
