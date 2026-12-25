@@ -6,7 +6,6 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from btc_cycle_tracker.models import OHLCV, PivotPoint, SwingLeg
-from btc_cycle_tracker.settings import ChartSettings
 
 
 def _leg_color(start_price: float, end_price: float) -> str:

@@ -7,8 +7,8 @@ import abc
 import json
 from datetime import datetime, timedelta, timezone
 from typing import Optional
-from urllib.parse import urlencode
 from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from btc_cycle_tracker.data.normalization import resample_ohlcv

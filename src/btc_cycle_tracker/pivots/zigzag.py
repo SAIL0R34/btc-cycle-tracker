@@ -20,7 +20,7 @@ that confirmed it (``confirmation_candle_index``).
 
 from typing import Optional
 
-from btc_cycle_tracker.models import OHLCV, PivotPoint, PivotType, Config
+from btc_cycle_tracker.models import OHLCV, Config, PivotPoint, PivotType
 from btc_cycle_tracker.pivots.detector import BasePivotDetector
 
 

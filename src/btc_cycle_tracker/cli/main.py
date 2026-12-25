@@ -1,7 +1,6 @@
 """CLI module for BTC Swing Cycle Tracker."""
 
 import asyncio
-from typing import Optional
 
 import typer
 

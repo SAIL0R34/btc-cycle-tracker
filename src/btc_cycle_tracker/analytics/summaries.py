@@ -1,6 +1,6 @@
 """Analysis summary generation with comprehensive metrics."""
 
-from btc_cycle_tracker.models import AnalysisResult, SummaryStatistics
+from btc_cycle_tracker.models import AnalysisResult
 
 
 class AnalysisSummary:

@@ -4,9 +4,11 @@ This example demonstrates exporting analysis results to CSV.
 """
 
 import asyncio
-from btc_cycle_tracker.services.analysis_service import AnalysisService
+
 from btc_cycle_tracker.export.csv_writer import CSVWriter
 from btc_cycle_tracker.export.json_writer import JSONWriter
+from btc_cycle_tracker.services.analysis_service import AnalysisService
+
 
 async def main():
     """Export analysis results to CSV and JSON."""

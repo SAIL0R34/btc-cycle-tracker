@@ -1,6 +1,5 @@
 """Filesystem utilities for managing output directories."""
 
-import os
 from datetime import datetime
 from pathlib import Path
 from typing import Optional

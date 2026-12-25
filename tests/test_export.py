@@ -4,10 +4,16 @@ import os
 import tempfile
 from datetime import datetime, timedelta
 
-import pytest
-
-from btc_cycle_tracker.models import OHLCV, PivotPoint, PivotType, SwingLeg, AnalysisMetadata, SummaryStatistics, AnalysisResult
 from btc_cycle_tracker.export.csv_writer import CSVWriter
+from btc_cycle_tracker.models import (
+    OHLCV,
+    AnalysisMetadata,
+    AnalysisResult,
+    PivotPoint,
+    PivotType,
+    SummaryStatistics,
+    SwingLeg,
+)
 
 
 class TestCSVWriter:

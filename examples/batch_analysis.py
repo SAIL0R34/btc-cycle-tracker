@@ -4,7 +4,9 @@ This example demonstrates running analysis for multiple symbols.
 """
 
 import asyncio
+
 from btc_cycle_tracker.services.pipeline_service import PipelineService
+
 
 async def main():
     """Run batch analysis for multiple symbols."""

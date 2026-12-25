@@ -4,7 +4,7 @@ from typing import Optional
 
 import numpy as np
 
-from btc_cycle_tracker.models import OHLCV, SwingLeg, SummaryStatistics
+from btc_cycle_tracker.models import OHLCV, SummaryStatistics, SwingLeg
 
 
 def amplitude_duration_correlation(legs: list[SwingLeg]) -> float:
@@ -360,7 +360,6 @@ def calculate_cycle_metrics(legs: list[SwingLeg]) -> dict:
 
     # Amplitude-duration relationship (correlation between size and duration)
     if len(legs) >= 2:
-        abs_changes = [abs(leg.percent_change) for leg in legs]
         correlation = calculate_correlation(legs, "percent_change", "duration_minutes")
     else:
         correlation = 0.0

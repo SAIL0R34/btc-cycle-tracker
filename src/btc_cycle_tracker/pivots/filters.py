@@ -3,9 +3,7 @@
 import abc
 from typing import Optional
 
-import numpy as np
-
-from btc_cycle_tracker.models import OHLCV, PivotPoint, PivotType, Config
+from btc_cycle_tracker.models import OHLCV, PivotPoint
 
 
 class PivotFilter(abc.ABC):

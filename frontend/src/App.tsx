@@ -62,7 +62,9 @@ export default function App() {
   const [layout, setLayout] = useState(loadLayout);
   const bootedRef = useRef(false);
   const configRef = useRef<AppConfig | null>(null);
-  configRef.current = config;
+  useEffect(() => {
+    configRef.current = config;
+  }, [config]);
 
   useEffect(() => { localStorage.setItem(SIDEBAR_KEY, sidebarHidden ? '1' : '0'); }, [sidebarHidden]);
   useEffect(() => { localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); }, [layout]);
@@ -92,31 +94,6 @@ export default function App() {
   }, []);
   const resetLayout = useCallback(() => setLayout({ order: DEFAULT_ORDER, hidden: [] }), []);
 
-  // Initial load: options, server config, and any existing result — then
-  // auto-run once so a fresh visit lands on a populated dashboard.
-  useEffect(() => {
-    analysisApi.options().then(res => setOptions(res.data)).catch(() => {});
-    analysisApi.getConfig()
-      .then(res => setConfig(res.data))
-      .catch(() => {});
-    analysisApi.result()
-      .then(res => setResult(res.data))
-      .catch(() => {
-        if (!bootedRef.current) {
-          bootedRef.current = true;
-          // Wait for the config to load, then auto-run once.
-          const wait = setInterval(() => {
-            if (configRef.current) {
-              clearInterval(wait);
-              run();
-            }
-          }, 150);
-          setTimeout(() => clearInterval(wait), 15000);
-        }
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const onConfigChange = useCallback((fields: Partial<AppConfig>) => {
     setConfig(prev => (prev ? { ...prev, ...fields } : prev));
   }, []);
@@ -135,6 +112,34 @@ export default function App() {
       setRunning(false);
     }
   }, []);
+
+  // Initial load: options, server config, and any existing result — then
+  // auto-run once so a fresh visit lands on a populated dashboard.
+  //
+  // The auto-run watches for the config to arrive (the /api/result probe
+  // usually loses the race with /api/config on a cold server), so `run` is
+  // a dependency here; `bootedRef` keeps the probes from re-firing.
+  useEffect(() => {
+    if (bootedRef.current) return;
+    bootedRef.current = true;
+    analysisApi.options().then(res => setOptions(res.data)).catch(() => {});
+    analysisApi.getConfig()
+      .then(res => setConfig(res.data))
+      .catch(() => {});
+    analysisApi.result()
+      .then(res => setResult(res.data))
+      .catch(() => {
+        // Wait for the config to load, then auto-run once.
+        const wait = setInterval(() => {
+          if (configRef.current) {
+            clearInterval(wait);
+            run();
+          }
+        }, 150);
+        const giveUp = setTimeout(() => clearInterval(wait), 15000);
+        return () => { clearInterval(wait); clearTimeout(giveUp); };
+      });
+  }, [run]);
 
   // "R" runs the analysis (unless typing in a field)
   useEffect(() => {

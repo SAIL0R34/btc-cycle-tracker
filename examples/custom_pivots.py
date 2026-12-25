@@ -4,10 +4,12 @@ This example demonstrates using custom pivot detection parameters.
 """
 
 import asyncio
-from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
-from btc_cycle_tracker.pivots.fractal import FractalDetector
+
 from btc_cycle_tracker.data.loaders import DataLoader
 from btc_cycle_tracker.models import Config
+from btc_cycle_tracker.pivots.fractal import FractalDetector
+from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
+
 
 async def main():
     """Run custom pivot detection."""

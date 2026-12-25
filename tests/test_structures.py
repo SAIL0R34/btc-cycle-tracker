@@ -5,7 +5,6 @@ from datetime import datetime, timedelta, timezone
 from btc_cycle_tracker.analytics.structures import discover_structures
 from btc_cycle_tracker.models import OHLCV, PivotPoint, PivotType
 
-
 BASE = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 

@@ -140,7 +140,7 @@ export default function MoonPanel({
     try {
       await import('../api/client').then(m => m.analysisApi.analyze({ config: fields }));
       onRerun(fields);
-    } catch (_err) { /* main banner covers analyze failures */ }
+    } catch { /* main banner covers analyze failures */ }
     finally { setEnabling(false); }
   }
 

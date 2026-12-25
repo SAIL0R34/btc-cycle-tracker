@@ -4,8 +4,10 @@ This example demonstrates basic swing cycle analysis.
 """
 
 import asyncio
-from btc_cycle_tracker.services.analysis_service import AnalysisService
+
 from btc_cycle_tracker.models import Config
+from btc_cycle_tracker.services.analysis_service import AnalysisService
+
 
 async def main():
     """Run basic analysis."""

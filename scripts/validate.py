@@ -6,15 +6,15 @@ authoritative coverage lives in tests/; this script is for poking at the
 pipeline by hand.
 """
 
-import asyncio
 from datetime import datetime, timedelta
 
-from btc_cycle_tracker.models import OHLCV, PivotType, Config
-from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
-from btc_cycle_tracker.pivots.fractal import FractalDetector
-from btc_cycle_tracker.pivots.filters import ATRFilter, PercentChangeFilter
 from btc_cycle_tracker.analytics.legs import LegBuilder, calculate_leg_metrics
-from btc_cycle_tracker.analytics.stats import calculate_summary_stats, calculate_distribution_stats
+from btc_cycle_tracker.analytics.stats import (
+    calculate_distribution_stats,
+    calculate_summary_stats,
+)
+from btc_cycle_tracker.models import OHLCV, Config, PivotType
+from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
 
 
 def create_synthetic_data():
@@ -152,7 +152,7 @@ def test_leg_generation():
         print(f"    Duration: {leg.duration_minutes:.1f} min ({leg.duration_bars} candles)")
 
     metrics = calculate_leg_metrics(legs)
-    print(f"\nMetrics:")
+    print("\nMetrics:")
     print(f"  Avg % Change: {metrics['avg_percent_change']:.2f}%")
     print(f"  Up legs: {metrics['up_legs_count']} (avg: {metrics['up_legs_avg_change']:.2f}%)")
     print(f"  Down legs: {metrics['down_legs_count']} (avg: {metrics['down_legs_avg_change']:.2f}%)")
@@ -192,7 +192,7 @@ def test_statistics():
 
     # Distribution stats
     dist = calculate_distribution_stats(legs, num_bins=5)
-    print(f"\nPercent change distribution:")
+    print("\nPercent change distribution:")
     for bin_info in dist['percent_change']['histogram']:
         print(f"  {bin_info['bin_start']:.1f}% - {bin_info['bin_end']:.1f}%: {bin_info['count']} legs")
 

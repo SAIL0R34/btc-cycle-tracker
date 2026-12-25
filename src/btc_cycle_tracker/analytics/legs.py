@@ -1,6 +1,5 @@
 """Swing leg generation and metrics calculation."""
 
-from datetime import datetime
 from typing import Optional
 
 from btc_cycle_tracker.models import PivotPoint, PivotType, SwingLeg
