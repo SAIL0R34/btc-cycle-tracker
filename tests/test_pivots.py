@@ -1,11 +1,10 @@
 """Tests for pivot detection with noise filtering and ATR support."""
 
-import pytest
 from datetime import datetime, timedelta
 
-from btc_cycle_tracker.models import OHLCV, PivotPoint, PivotType, Config
+from btc_cycle_tracker.models import OHLCV, Config, PivotPoint, PivotType
+from btc_cycle_tracker.pivots.filters import PercentChangeFilter
 from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
-from btc_cycle_tracker.pivots.filters import ATRFilter, PercentChangeFilter
 
 
 class TestZigZagDetector:

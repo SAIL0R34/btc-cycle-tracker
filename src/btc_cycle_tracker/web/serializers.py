@@ -7,7 +7,7 @@ from typing import Any, Optional
 import pandas as pd
 
 from btc_cycle_tracker.analytics.intelligence import build_market_intelligence
-from btc_cycle_tracker.models import AnalysisResult, Config, OHLCV
+from btc_cycle_tracker.models import OHLCV, AnalysisResult, Config
 
 MAX_CANDLES_DEFAULT = 6000
 

@@ -1,16 +1,16 @@
 """Tests for data loading and normalization."""
 
-import pytest
 from datetime import datetime, timedelta
 
-from btc_cycle_tracker.models import OHLCV
+import pytest
+
 from btc_cycle_tracker.data.normalization import (
-    normalize_ohlcv,
-    fill_gaps,
-    calculate_returns,
-    calculate_volatility,
     calculate_atr,
+    calculate_returns,
+    fill_gaps,
+    normalize_ohlcv,
 )
+from btc_cycle_tracker.models import OHLCV
 
 
 class TestOHLCVNormalization:

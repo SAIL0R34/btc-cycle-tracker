@@ -221,7 +221,7 @@ export default function InsightPanel({ result, onRerun }: { result: AnalysisResu
     try {
       await analysisApi.analyze({ config: fields });
       onRerun?.(fields);
-    } catch (_err) {
+    } catch {
       /* the dashboard error banner covers analyze failures on main runs */
     } finally {
       setEnabling(false);

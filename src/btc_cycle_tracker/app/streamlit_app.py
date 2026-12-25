@@ -7,31 +7,31 @@ import os
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 import plotly.graph_objects as go
 import streamlit as st
 
-
-from btc_cycle_tracker.export.csv_writer import CSVWriter
 from btc_cycle_tracker.analytics.intelligence import build_market_intelligence
-from btc_cycle_tracker.data.loaders import DataLoader
-from btc_cycle_tracker.models import Config, PivotMethod, Timeframe
-from btc_cycle_tracker.services.analysis_service import AnalysisService
-from btc_cycle_tracker.settings import settings
 from btc_cycle_tracker.app.components.charts import (
     add_structure_overlays,
     create_asset_correlation_chart,
-    create_candlestick_chart as create_candlestick_chart_v2,
     create_duration_distribution_chart,
     create_leg_distribution_chart,
     create_pattern_learning_chart,
     create_pattern_probability_chart,
     create_summary_stats_chart,
 )
-
+from btc_cycle_tracker.app.components.charts import (
+    create_candlestick_chart as create_candlestick_chart_v2,
+)
+from btc_cycle_tracker.data.loaders import DataLoader
+from btc_cycle_tracker.export.csv_writer import CSVWriter
+from btc_cycle_tracker.models import Config, PivotMethod, Timeframe
+from btc_cycle_tracker.services.analysis_service import AnalysisService
+from btc_cycle_tracker.settings import settings
 
 DEFAULT_CONFIG = Config()
 ALT_SIGNAL_KEYS = [
@@ -3034,10 +3034,10 @@ def main():
         '<p class="section-note">Start here: confirm the detected pivots, then use lower panels for distributions, analog patterns, and saved reviews.</p>',
         unsafe_allow_html=True,
     )
-    
+
     # Toggle for showing all legs
     show_all_legs = st.checkbox("Show all legs (may be cluttered)", value=False)
-    
+
     fig = create_candlestick_chart_v2(
         result=result,
         title=f"{symbol} Swing Cycle Analysis",
@@ -3086,12 +3086,12 @@ def main():
     # Distribution charts
     st.header("Distributions")
     col1, col2 = st.columns(2)
-    
+
     with col1:
         st.subheader("Leg % Change Distribution")
         dist_fig = create_leg_distribution_chart(result)
         st.plotly_chart(dist_fig, width="stretch")
-    
+
     with col2:
         st.subheader("Leg Duration Distribution")
         dur_fig = create_duration_distribution_chart(result)

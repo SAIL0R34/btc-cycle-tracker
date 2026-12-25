@@ -3,7 +3,11 @@
 import pytest
 
 from btc_cycle_tracker.models import Config, PivotMethod, Timeframe
-from btc_cycle_tracker.settings import Settings, DataSettings, ChartSettings, OutputSettings
+from btc_cycle_tracker.settings import (
+    ChartSettings,
+    DataSettings,
+    Settings,
+)
 
 
 class TestConfig:

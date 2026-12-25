@@ -2,9 +2,8 @@
 
 from typing import Optional
 
-import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
-from matplotlib.ticker import FuncFormatter
+import matplotlib.pyplot as plt
 
 from btc_cycle_tracker.models import OHLCV, PivotPoint, SwingLeg
 

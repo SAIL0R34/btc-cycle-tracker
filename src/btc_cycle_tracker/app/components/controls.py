@@ -5,10 +5,10 @@ Reusable UI components for the Streamlit interface.
 
 from typing import Optional
 
-import streamlit as st
 import plotly.graph_objects as go
+import streamlit as st
 
-from btc_cycle_tracker.models import AnalysisResult, PivotPoint, SwingLeg
+from btc_cycle_tracker.models import AnalysisResult
 
 
 def render_config_form() -> dict:

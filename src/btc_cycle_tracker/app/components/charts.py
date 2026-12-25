@@ -5,7 +5,11 @@ from typing import Optional
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from btc_cycle_tracker.models import AnalysisResult, AssetCorrelationInsight, MoonPhaseEvent
+from btc_cycle_tracker.models import (
+    AnalysisResult,
+    AssetCorrelationInsight,
+    MoonPhaseEvent,
+)
 
 _MOON_PHASE_COLORS = {
     "New Moon": "#95a5a6",

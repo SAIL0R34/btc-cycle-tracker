@@ -4,8 +4,10 @@ This example demonstrates generating an interactive chart.
 """
 
 import asyncio
+
 from btc_cycle_tracker.services.analysis_service import AnalysisService
 from btc_cycle_tracker.visualization.plotly_chart import create_candlestick_chart
+
 
 async def main():
     """Generate and save a chart."""

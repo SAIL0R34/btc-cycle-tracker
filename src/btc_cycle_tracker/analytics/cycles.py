@@ -2,7 +2,7 @@
 
 from typing import Optional
 
-from btc_cycle_tracker.models import PivotPoint, SwingLeg
+from btc_cycle_tracker.models import SwingLeg
 
 
 class CycleAnalyzer:

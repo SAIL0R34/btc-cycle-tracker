@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
-from btc_cycle_tracker.models import OHLCV, PivotPoint, SwingLeg, AnalysisResult
+from btc_cycle_tracker.models import OHLCV, AnalysisResult, PivotPoint, SwingLeg
 from btc_cycle_tracker.settings import settings
 
 
@@ -187,7 +187,7 @@ class CSVWriter:
         filepath = self.output_dir / filename
 
         # Calculate leg ranks
-        sorted_legs = sorted(legs, key=lambda l: abs(l.percent_change), reverse=True)
+        sorted_legs = sorted(legs, key=lambda leg: abs(leg.percent_change), reverse=True)
         leg_ranks = {leg.leg_id: i + 1 for i, leg in enumerate(sorted_legs)}
 
         with open(filepath, "w", newline="") as f:

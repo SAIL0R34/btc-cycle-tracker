@@ -1,14 +1,19 @@
 """Tests for visualization components."""
 
-import pytest
 from datetime import datetime
 from unittest.mock import MagicMock
+
 import plotly.graph_objects as go
 
-from btc_cycle_tracker.models import OHLCV, PivotPoint, PivotType
-from btc_cycle_tracker.visualization.plotly_chart import create_candlestick_chart
 from btc_cycle_tracker.app.components.charts import add_structure_overlays
-from btc_cycle_tracker.models import StructureAnchor, StructureDiscovery
+from btc_cycle_tracker.models import (
+    OHLCV,
+    PivotPoint,
+    PivotType,
+    StructureAnchor,
+    StructureDiscovery,
+)
+from btc_cycle_tracker.visualization.plotly_chart import create_candlestick_chart
 
 
 class TestPlotlyChart:

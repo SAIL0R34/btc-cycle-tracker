@@ -7,13 +7,12 @@ from datetime import datetime, timezone
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-import numpy as np
 import pandas as pd
 
 from btc_cycle_tracker.models import (
+    OHLCV,
     AssetCorrelationInsight,
     AssetCorrelationObservation,
-    OHLCV,
 )
 
 

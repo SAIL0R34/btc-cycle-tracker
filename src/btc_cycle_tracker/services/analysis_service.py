@@ -5,27 +5,6 @@ import logging
 from datetime import datetime
 from typing import Optional
 
-from btc_cycle_tracker.data.loaders import DataLoader
-from btc_cycle_tracker.models import (
-    AnalysisMetadata,
-    AnalysisResult,
-    Config,
-    OHLCV,
-    PivotPoint,
-    PivotType,
-    SwingLeg,
-)
-from btc_cycle_tracker.pivots.detector import PivotDetector
-from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
-from btc_cycle_tracker.pivots.fractal import FractalDetector
-from btc_cycle_tracker.pivots.filters import (
-    NoiseFilter,
-    ATRFilter,
-    PercentChangeFilter,
-    ConsecutivePivotFilter,
-)
-from btc_cycle_tracker.pivots.confirmation import confirm_pivots
-from btc_cycle_tracker.analytics.legs import LegBuilder, calculate_leg_metrics
 from btc_cycle_tracker.analytics.cross_asset import build_asset_correlation_insight
 from btc_cycle_tracker.analytics.decision import (
     WEIGHTS,
@@ -40,15 +19,30 @@ from btc_cycle_tracker.analytics.decision_memory import (
     build_track_record,
 )
 from btc_cycle_tracker.analytics.intelligence import build_market_intelligence
+from btc_cycle_tracker.analytics.legs import LegBuilder
 from btc_cycle_tracker.analytics.moon_phases import analyze_moon_phase_correlation
 from btc_cycle_tracker.analytics.patterns import PatternRecognitionEngine
 from btc_cycle_tracker.analytics.stats import calculate_summary_stats
 from btc_cycle_tracker.analytics.structures import discover_structures
-from btc_cycle_tracker.visualization.plotly_chart import create_candlestick_chart
+from btc_cycle_tracker.data.loaders import DataLoader
 from btc_cycle_tracker.export.csv_writer import CSVWriter
-from btc_cycle_tracker.export.json_writer import JSONWriter
 from btc_cycle_tracker.export.filesystem import OutputFilesystem
+from btc_cycle_tracker.export.json_writer import JSONWriter
+from btc_cycle_tracker.models import (
+    OHLCV,
+    AnalysisMetadata,
+    AnalysisResult,
+    Config,
+    PivotPoint,
+)
+from btc_cycle_tracker.pivots.confirmation import confirm_pivots
+from btc_cycle_tracker.pivots.filters import (
+    ATRFilter,
+)
+from btc_cycle_tracker.pivots.fractal import FractalDetector
+from btc_cycle_tracker.pivots.zigzag import ZigZagDetector
 from btc_cycle_tracker.settings import settings
+from btc_cycle_tracker.visualization.plotly_chart import create_candlestick_chart
 
 logger = logging.getLogger("btc_cycle_tracker.services.analysis")
 

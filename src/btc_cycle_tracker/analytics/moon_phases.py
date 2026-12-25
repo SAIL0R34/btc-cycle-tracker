@@ -8,11 +8,11 @@ from math import ceil, floor
 from statistics import mean, median
 
 from btc_cycle_tracker.models import (
+    OHLCV,
     Config,
     MoonPhaseEvent,
     MoonPhaseInsight,
     MoonPhasePhaseStats,
-    OHLCV,
     PivotPoint,
     SwingLeg,
 )

@@ -1,6 +1,5 @@
 """Data loaders for loading OHLCV data from various sources."""
 
-import os
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
